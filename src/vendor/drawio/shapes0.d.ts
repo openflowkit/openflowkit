@@ -1,4 +1,4 @@
-// Types for draw.io's shape code (shapes.js, generated). Only what src/services/dsl/drawioShapes.ts touches.
+// Types for draw.io's shape code (shapes0.js, shapes1.js, shapes2.js, generated). Only what src/services/dsl/drawioShapes.ts touches.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface DrawioShapeHost {
   window: unknown; document: unknown; navigator: unknown; mxClient: unknown; mxLog: unknown; mxEvent: unknown;
@@ -8,4 +8,5 @@ export interface DrawioShapeHost {
   GRAPH_IMAGE_PATH: string;
 }
 
-export function runDrawioShapes(host: DrawioShapeHost): Record<string, any>;
+/** Runs one part in the host plus the names the earlier parts returned; returns this part's names. */
+export function run(scope: DrawioShapeHost & Record<string, any>): Record<string, any>;

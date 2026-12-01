@@ -391,10 +391,12 @@ export function createDrawioShapes(runDrawioShapes: (host: any) => Record<string
 }
 
 let loaded: Promise<DrawioShapes> | null = null;
-/** draw.io's shapes, loaded on first use (their own file, ~270 KB compressed) and kept. */
+/** draw.io's shapes, loaded on first use (three files of their own, together ~270 KB compressed) and kept. */
 export function loadDrawioShapes(measure?: MeasureText): Promise<DrawioShapes> {
-  loaded ??= Promise.all([import('../../vendor/drawio/shapes.js'), import('../../vendor/drawio/rough.js')])
-    .then(([{ runDrawioShapes }, { rough }]) => createDrawioShapes(runDrawioShapes, measure, rough));
+  loaded ??= Promise.all([import('../../vendor/drawio/shapes0.js'), import('../../vendor/drawio/shapes1.js'),
+    import('../../vendor/drawio/shapes2.js'), import('../../vendor/drawio/rough.js')])
+    .then(([core, first, second, { rough }]) => createDrawioShapes(
+      (host) => [core, first, second].reduce((scope, part) => ({ ...scope, ...part.run(scope) }), host), measure, rough));
   return loaded;
 }
 
