@@ -10,6 +10,7 @@ import { V2CodePanel } from './V2CodePanel';
 import { V2FlowPanel } from './V2FlowPanel';
 import { V2InspectPanel } from './V2InspectPanel';
 import { V2ModelPanel } from './V2ModelPanel';
+import { V2PanelResizer } from './V2PanelResizer';
 import type { useV2ArchitectureActions } from './useV2ArchitectureActions';
 import type { useV2Architecture } from './useV2Architecture';
 import type { useV2Camera } from './useV2Camera';
@@ -33,6 +34,9 @@ interface SidePanelsProps {
   readonly code: ReturnType<typeof useV2CodeWorkspace>;
   readonly preferences: ReturnType<typeof useV2Preferences>['preferences'];
   readonly updatePreferences: ReturnType<typeof useV2Preferences>['updatePreferences'];
+  /** Persisted dock width; null leaves the CSS media-query default in charge. */
+  readonly panelWidth: number | null;
+  readonly onPanelWidthChange: (width: number | null) => void;
   readonly agents: ReturnType<typeof useV2EditorAgents>;
   readonly session: ReturnType<typeof useDocumentSession>;
   readonly viewPage: ScenePage;
@@ -70,7 +74,7 @@ interface SidePanelsProps {
 /** The workspace rail and the panels on the right it opens: code, agent pairing, threads, inspect, model and the flow player. */
 export function V2EditorSidePanels(p: SidePanelsProps): React.JSX.Element {
   const {
-    panels, code, preferences, updatePreferences, agents, session, viewPage, selection, selectedConnectorIds, selectionApi, selectNodes, camera,
+    panels, code, preferences, updatePreferences, panelWidth, onPanelWidthChange, agents, session, viewPage, selection, selectedConnectorIds, selectionApi, selectNodes, camera,
     architecture, architectureActions, playback, map, repoPanel, repoSource, repoLoading, selectedElementId, workspaceFolder, docReadOnly, pushToast,
   } = p;
   const { agentBridge, webMcp } = agents;
@@ -85,6 +89,8 @@ export function V2EditorSidePanels(p: SidePanelsProps): React.JSX.Element {
           else panels.toggleWorkspace(mode);
         }} />
       {p.children}
+      {panels.workspace !== null || panels.shortcutsOpen || panels.motionOpen || panels.chartId !== null || playback.flow !== null
+        ? <V2PanelResizer panelWidth={panelWidth} onPanelWidthChange={onPanelWidthChange} /> : null}
       {panels.workspace === 'code' ? <V2CodePanel code={code.draft} palette={preferences.diagramPalette} autoFocus={code.panelFocus} selectAll={code.panelSelect}
         onPaletteChange={(diagramPalette) => updatePreferences({ diagramPalette })}
         onCodeChange={code.edit}

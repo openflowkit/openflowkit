@@ -49,3 +49,28 @@ describe('threads panel preferences', () => {
     expect(readPreferences().threadReads).toEqual({});
   });
 });
+
+describe('panel width preference', () => {
+  beforeEach(() => localStorage.clear());
+  const store = (value: unknown) => localStorage.setItem('openflowkit-v2-preferences', JSON.stringify(value));
+
+  it('defaults to null', () => {
+    expect(readPreferences().panelWidth).toBeNull();
+  });
+
+  it('keeps an integer width inside the bounds', () => {
+    store({ panelWidth: 512 });
+    expect(readPreferences().panelWidth).toBe(512);
+    store({ panelWidth: 280 });
+    expect(readPreferences().panelWidth).toBe(280);
+    store({ panelWidth: 720 });
+    expect(readPreferences().panelWidth).toBe(720);
+  });
+
+  it('drops out-of-range, non-numeric and decimal widths', () => {
+    for (const panelWidth of [279, 721, 400.5, -1, 0, '512', true, null, []]) {
+      store({ panelWidth });
+      expect(readPreferences().panelWidth).toBeNull();
+    }
+  });
+});

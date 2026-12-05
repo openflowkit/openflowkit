@@ -20,12 +20,12 @@ engine pin), both plugin manifests and every `openflowkit@x.y.z` pin (`git grep 
 its docs); `src/agent/plugin.test.ts` fails on drift. Merge the bump only when ready to publish (the Action's default
 `npx openflowkit@x.y.z` breaks until npm has it). Publish `mcp-server/` then `cli/` (2FA in the browser), deploy and
 smoke the MCP Worker, push `mcp-vX.Y.Z` (registry), then the app tag `vX.Y.Z` (its Action pins the new CLI).
-
 ## Shipped in this cycle
 - DSL families, Mermaid / Structurizr / D2 / Excalidraw import, headless ELK, exports, encrypted share links.
 - Agents: one op registry for MCP, CLI, WebMCP, in-app assistant, PR Action, Claude Code / Codex plugins.
 - Comment threads: pins on the canvas, the Threads panel, agent tools; a `.openflow.json` keeps them, exports and
   share links leave them out unless **Include comments**.
+- Local 2026-12-04: resizable right dock — drag/keyboard separator, persisted `panelWidth` (280–720, null = CSS default); `e2e/panel-resize.spec.ts` @gate. Chromium 1208 here shows a 15px scrollbar in the motion panel, so `motion-dialog.spec.ts:118` fails independently of this change.
 
 ## Known ceilings (`// ponytail:` in code)
 - Whole SVG re-emitted per export; GIF 256 colours ≤ 20 fps; headless layout 1000 shapes / 400 connections.
