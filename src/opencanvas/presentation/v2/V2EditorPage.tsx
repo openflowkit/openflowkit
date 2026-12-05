@@ -384,7 +384,10 @@ export function V2EditorPage({ shared }: { readonly shared?: V2SharedView } = {}
   return (
     <SystemRoot appearance={appearance} density={preferences.density}>
       <div className="ofk-v2" data-testid="v2-editor" data-tool={spacePan ? 'hand' : tool}
-        style={{ backgroundColor: canvasColor }}
+        style={{
+          backgroundColor: canvasColor,
+          ...(preferences.panelWidth !== null ? { '--v2-panel-width': `${preferences.panelWidth}px` } : {}),
+        } as React.CSSProperties}
         data-workspace-open={panels.workspace !== null || panels.shortcutsOpen || panels.motionOpen || chartPanelNode !== null}
         data-left-open={panels.treeOpen}
         onKeyDown={handleKeyDown}
@@ -454,7 +457,9 @@ export function V2EditorPage({ shared }: { readonly shared?: V2SharedView } = {}
               selectedConnectorIds={selectedConnectorIds} shared={Boolean(shared)} onExported={() => setExported(true)} onOpenAnimation={panels.openMotion}
               pushToast={pushToast} focusCanvas={focusCanvas} />
             <V2EditorSidePanels
-              panels={panels} code={code} preferences={preferences} updatePreferences={updatePreferences} agents={agents} session={session}
+              panels={panels} code={code} preferences={preferences} updatePreferences={updatePreferences}
+              panelWidth={preferences.panelWidth} onPanelWidthChange={(panelWidth) => updatePreferences({ panelWidth })}
+              agents={agents} session={session}
               viewPage={viewPage ?? page} selection={selection} selectedConnectorIds={selectedConnectorIds} selectionApi={selectionApi} selectNodes={selectNodes}
               camera={camera} architecture={architecture} architectureActions={architectureActions} playback={playback} endFlow={endFlow} map={map}
               repoPanel={repoPanel} repoSource={repoSource} repoLoading={repo.state.status === 'loading'} mapArrow={mapArrow} renameRequest={renameRequest}

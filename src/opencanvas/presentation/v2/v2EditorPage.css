@@ -226,6 +226,36 @@
 .ofk-v2 .ofk-v2-workspace-panel,
 .ofk-v2 .ofk-agent-panel { top: 0; bottom: 0; right: 0; border-radius: 0; border-width: 0 0 0 1px; box-shadow: none; --ofk-layout-panelWidth: var(--v2-panel-width); --ofk-layout-panelMaxWidth: var(--v2-panel-width); }
 .ofk-v2 .ofk-v2-layers-panel { left: 0; top: 0; bottom: 0; border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; --ofk-layout-panelWidth: var(--v2-left-width); --ofk-layout-panelMaxWidth: var(--v2-left-width); }
+/* Right dock resize handle: centered on the panel's left edge; dragging left widens the dock. */
+.ofk-v2-panel-resizer {
+  position: absolute;
+  right: calc(var(--v2-panel-width) - 4px);
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  z-index: calc(var(--ofk-layer-panel, 20) + 1);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+.ofk-v2-panel-resizer::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  border-radius: 1px;
+  background: var(--ofk-border);
+}
+.ofk-v2-panel-resizer:hover::after,
+.ofk-v2-panel-resizer:focus-visible::after,
+.ofk-v2[data-panel-resizing='true'] .ofk-v2-panel-resizer::after { background: var(--ofk-focus); }
+.ofk-v2-panel-resizer:focus-visible { outline: 2px solid var(--ofk-focus); outline-offset: -2px; }
+.ofk-v2[data-panel-resizing='true'] { cursor: col-resize; user-select: none; }
+/* On a phone the dock covers the canvas, so there is no edge to drag. */
+@media (max-width: 720px) { .ofk-v2-panel-resizer { display: none; } }
 .ofk-v2-welcome { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .ofk-v2-welcome-center { position: absolute; top: calc(45% - 107px); left: 50%; transform: translateX(-50%); width: min(600px, calc(100% - 180px)); text-align: center; }
 .ofk-v2-welcome-center > img { margin-bottom: 22px; }

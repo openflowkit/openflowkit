@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BRIDGE_DEFAULT_PORT } from '../../../agent/bridge/protocol';
 import { parseReads, type ThreadReads } from './v2ThreadsView';
+import { PANEL_WIDTH_MAX, PANEL_WIDTH_MIN } from './v2PanelResize';
 
 export type V2ThemePreference = 'system' | 'light' | 'dark';
 export type V2Density = 'comfortable' | 'compact';
@@ -28,6 +29,8 @@ export interface V2Preferences {
   threadsUnansweredOnly: boolean;
   /** Per browser, never in the document: when each thread (`documentId:threadId`) was last read. */
   threadReads: ThreadReads;
+  /** Right dock width in px; null = the CSS default (400px / 360px narrow). */
+  panelWidth: number | null;
 }
 const KEY = 'openflowkit-v2-preferences';
 /** Pairing secret: the copied MCP config carries it, so the bridge is token-gated without typing. */
@@ -40,6 +43,7 @@ const DEFAULTS: V2Preferences = {
   perspectiveTags: [],
   recentEmoji: [],
   threadsShowResolved: false, threadsUnansweredOnly: false, threadReads: {},
+  panelWidth: null,
 };
 
 export function readPreferences(): V2Preferences {
@@ -68,7 +72,10 @@ export function readPreferences(): V2Preferences {
         : [],
       threadsShowResolved: value?.threadsShowResolved === true,
       threadsUnansweredOnly: value?.threadsUnansweredOnly === true,
-      threadReads: parseReads(value?.threadReads) };
+      threadReads: parseReads(value?.threadReads),
+      panelWidth: typeof value?.panelWidth === 'number' && Number.isInteger(value.panelWidth)
+        && value.panelWidth >= PANEL_WIDTH_MIN && value.panelWidth <= PANEL_WIDTH_MAX
+        ? value.panelWidth : null };
     // Saved now so every tab and reload pairs with the config copied from this one; a full store keeps it for the session.
     if (!storedToken) try { localStorage.setItem(KEY, JSON.stringify({ ...value, ...preferences })); } catch { /* session only */ }
     return preferences;
