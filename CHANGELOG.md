@@ -9,6 +9,8 @@ separately; its changes are listed under *For developers* in each release.
 
 ## [Unreleased]
 
+- Icon search results show each icon’s name and provider beside its preview.
+
 ## [2.2.0] — 2026-11-07
 
 ### Highlights

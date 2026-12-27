@@ -1,5 +1,5 @@
 # State
-What is done and what is next. Maintainers' plan and logs live in the untracked `docs/` folder.
+Maintainer plans live in the untracked `docs/` folder. In review (#117, bug-author, 2026-12-27): icon names and providers in search results.
 
 ## Now (2026-11-07): app 2.2.0 and MCP server + CLI 0.3.0
 - 2.2.0: comments on the canvas, the Threads panel and agent thread tools (@svallory, #102/#104/#105/#103, landed

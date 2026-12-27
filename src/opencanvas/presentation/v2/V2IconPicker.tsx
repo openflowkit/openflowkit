@@ -84,6 +84,10 @@ export function V2IconPicker({
       className="ofk-icon-picker-cell" title={icon.label} data-provider={icon.provider}
       onClick={() => pick(icon)} onMouseEnter={() => setHovered(icon)} onFocus={() => setHovered(icon)}>
       <IconPreview icon={icon} />
+      {q && <>
+        <span className="ofk-icon-result-name">{icon.label}</span>
+        <span className="ofk-icon-result-provider">{packLabel(icon.provider)}</span>
+      </>}
     </button>
   );
   const tab = (id: string, label: string, current: string, set: (id: string) => void) => (
@@ -165,7 +169,7 @@ export function V2IconPicker({
             )}
           </>
         ) : q ? (
-          <div className="ofk-icon-picker-grid" role="listbox" aria-label="Icons">
+          <div className="ofk-icon-picker-grid ofk-icon-picker-results" role="listbox" aria-label="Icons">
             {result.icons.map(cell)}
             {result.total === 0 ? <p className="ofk-icon-picker-empty">No icons match “{q}”.</p> : null}
           </div>

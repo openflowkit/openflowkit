@@ -43,7 +43,9 @@ test('the GCP tab finds Google Cloud products by name and draws the official ico
   const tiles = page.locator('.ofk-icon-picker-cell[data-provider="gcp"] img');
   await expect.poll(() => tiles.evaluateAll((imgs) => imgs.length > 50 && imgs.every((img) => (img as HTMLImageElement).src !== ''))).toBe(true);
   await search.fill('cloud functions');
-  await expect(page.getByRole('option').first()).toHaveAttribute('title', 'Serverless Computing');
+  const serverless = page.getByRole('option').first();
+  await expect(serverless.getByText('Serverless Computing', { exact: true })).toBeVisible();
+  await expect(serverless.getByText('GCP', { exact: true })).toBeVisible();
   await search.fill('cloud run');
   const first = page.getByRole('option').first();
   await expect.poll(() => first.locator('img').evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
